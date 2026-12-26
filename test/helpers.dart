@@ -39,6 +39,7 @@ Future<FeedHolder> pumpDashboard(
   final holder = FeedHolder();
   await tester.pumpWidget(
     MaterialApp(
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: Colors.green, useMaterial3: true),
       home: DashboardScreen(
         service: service ?? quietService(),
