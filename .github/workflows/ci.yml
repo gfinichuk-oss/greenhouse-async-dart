@@ -26,7 +26,14 @@ jobs:
       - run: flutter pub get
       - name: Analyze (any issue fails the job)
         run: flutter analyze
-      - run: flutter test --timeout 60s --reporter expanded
+      - name: Test (each file separately to locate hangs)
+        run: |
+          rc=0
+          for f in test/*_test.dart; do
+            echo "=== $f"
+            timeout -s KILL 150 flutter test --timeout 60s --reporter expanded "$f" || { echo "FAILED/HUNG: $f"; rc=1; }
+          done
+          exit $rc
 
   artifacts:
     name: Screenshots and platform folders
