@@ -10,6 +10,7 @@ jobs:
   test:
     name: Analyze and test
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -25,7 +26,7 @@ jobs:
       - run: flutter pub get
       - name: Analyze (any issue fails the job)
         run: flutter analyze
-      - run: flutter test
+      - run: flutter test --timeout 60s --reporter expanded
 
   artifacts:
     name: Screenshots and platform folders
